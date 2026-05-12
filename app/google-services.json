@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "444945781097",
+    "project_id": "kasta-kala",
+    "storage_bucket": "kasta-kala.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444945781097:android:17768425c108cedc07edf8",
+        "android_client_info": {
+          "package_name": "com.kashtakala.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARz_1QoNJ1XGiiTozkNvxPqt9llSMuHDE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

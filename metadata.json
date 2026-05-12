@@ -1,0 +1,8 @@
+{
+  "name": "Kashta-Kala",
+  "description": "Digital Design Catalog for Carpenters with Material Estimation and Quote Generation features.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

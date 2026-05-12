@@ -1,0 +1,20 @@
+# Android
+.gradle/
+.gradle-user-home/
+.android-user-home/
+.android-platform-tools/
+.env
+local.properties
+*.iml
+.idea/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Secrets — NEVER commit
+local.properties
+*.keystore

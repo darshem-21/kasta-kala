@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUserDoc(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function ownsDocument() {
+      return signedIn()
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    function ownsExistingDocument() {
+      return signedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow create, read, update, delete: if ownsUserDoc(userId);
+
+      match /{document=**} {
+        allow create, read, update, delete: if ownsUserDoc(userId);
+      }
+    }
+
+    match /quotes/{quoteId} {
+      allow create: if ownsDocument();
+      allow read, delete: if ownsExistingDocument();
+      allow update: if ownsExistingDocument() && ownsDocument();
+    }
+
+    match /portfolio/{portfolioId} {
+      allow create: if ownsDocument();
+      allow read, delete: if ownsExistingDocument();
+      allow update: if ownsExistingDocument() && ownsDocument();
+    }
+
+    match /carpenters/{carpenterId} {
+      allow read: if true;
+      allow create: if ownsDocument();
+      allow update: if ownsExistingDocument() && ownsDocument();
+      allow delete: if ownsExistingDocument();
+    }
+
+    match /designs/{designId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
